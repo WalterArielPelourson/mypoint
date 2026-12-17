@@ -85,8 +85,18 @@
                 <label class="form-label">Hasta</label>
                 <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
             </div>
-
             <div class="col-md-4">
+                <label for="tipo_item" class="form-label fw-bold">Tipo de Ítem:</label>
+                {% set tipo_sel = (filtros_activos.tipo_item or '')|trim|upper %}
+                <select class="form-select" id="tipo_item" name="tipo_item">
+                    <option value="">Todos los ítems</option>
+                    <option value="CELULAR" {% if tipo_sel in ['CELULAR', 'CELULARES', 'EQUIPO', 'EQUIPOS', 'TABLET', 'TABLETS', 'SMARTWATCH'] %}selected{% endif %}>Celular / Equipo</option>
+                    <option value="REPUESTO" {% if tipo_sel in ['REPUESTO', 'REPUESTOS'] %}selected{% endif %}>Repuesto</option>
+                    <option value="ACCESORIO" {% if tipo_sel in ['ACCESORIO', 'ACCESORIOS'] %}selected{% endif %}>Accesorio</option>
+                    <option value="SERVICIO_EXTERNO" {% if tipo_sel == 'SERVICIO_EXTERNO' %}selected{% endif %}>Servicio Externo</option>
+                </select>
+            </div>
+             <!--<div class="col-md-4">
                 <label for="tipo_item" class="form-label fw-bold">Tipo de Ítem:</label>
                 <select class="form-select" id="tipo_item" name="tipo_item">
                     <option value="">Todos los ítems</option>
@@ -95,7 +105,7 @@
                     <option value="accesorio" {% if filtros_activos.tipo_item == 'accesorio' %}selected{% endif %}>Accesorio</option>
                     <option value="SERVICIO_EXTERNO" {% if filtros_activos.tipo_item == 'SERVICIO_EXTERNO' %}selected{% endif %}>Servicio Externo</option>
                 </select>
-            </div>
+            </div>-->
             <div class="col-md-4">
                 <label for="estado_pago" class="form-label fw-bold">Estado de Pago:</label>
                 <select class="form-select" id="estado_pago" name="estado_pago">

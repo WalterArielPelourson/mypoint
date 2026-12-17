@@ -3,155 +3,448 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Gestor ERP Celulares{% endblock %}</title>
-    
+    <title>{% block title %}My Point ERP & POS{% endblock %}</title>
+
+    {# Google Fonts: Inter & JetBrains Mono #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     {# Bootstrap CSS #}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    
+
     {# Bootstrap Icons CSS #}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
-    {# Select2 CSS #}
+
+    {# Select2 CSS + Tema Bootstrap 5 #}
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
 
     {# Tu CSS personalizado #}
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    
+
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
-    
+
+    <style>
+        :root {
+            --mp-bg: #f1f5f9;
+            --mp-surface: #ffffff;
+            --mp-slate-900: #0f172a;
+            --mp-slate-800: #1e293b;
+            --mp-slate-700: #334155;
+            --mp-slate-600: #475569;
+            --mp-slate-500: #64748b;
+            --mp-slate-400: #94a3b8;
+            --mp-slate-200: #e2e8f0;
+            --mp-slate-100: #f1f5f9;
+            --mp-slate-50: #f8fafc;
+            --mp-blue-600: #2563eb;
+            --mp-blue-500: #3b82f6;
+            --mp-blue-400: #60a5fa;
+            --mp-emerald-600: #059669;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f3f6fa;
+            color: var(--mp-slate-900);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-monospace, code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+        }
+
+        /* === NAVBAR SLATE-900 (ESTILO MY POINT) === */
+        .mp-navbar {
+            background-color: var(--mp-slate-900) !important;
+            border-bottom: 1px solid var(--mp-slate-800);
+            box-shadow: 0 1px 3px rgba(2, 6, 23, 0.25);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .mp-navbar-inner {
+            max-width: 1560px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .mp-brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.5rem;
+            background-color: var(--mp-blue-600);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+            flex-shrink: 0;
+        }
+
+        .mp-brand-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .mp-brand-sub {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--mp-blue-400);
+        }
+
+        .mp-navbar .nav-link {
+            color: #cbd5e1 !important;
+            font-size: 0.84rem;
+            font-weight: 500;
+            padding: 0.45rem 0.7rem !important;
+            border-radius: 0.5rem;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .mp-navbar .nav-link:hover,
+        .mp-navbar .nav-link:focus {
+            background-color: var(--mp-slate-800);
+            color: #ffffff !important;
+        }
+
+        .mp-navbar .nav-link.active {
+            background-color: var(--mp-blue-600) !important;
+            color: #ffffff !important;
+            box-shadow: 0 1px 2px rgba(37, 99, 235, 0.35);
+        }
+
+        .mp-navbar .dropdown-menu {
+            background-color: var(--mp-slate-800);
+            border: 1px solid var(--mp-slate-700);
+            border-radius: 0.75rem;
+            padding: 0.4rem;
+            box-shadow: 0 20px 25px -5px rgba(2, 6, 23, 0.45), 0 8px 10px -6px rgba(2, 6, 23, 0.35);
+            margin-top: 0.35rem;
+            min-width: 235px;
+        }
+
+        .mp-navbar .dropdown-item {
+            color: #e2e8f0;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.48rem 0.75rem;
+            border-radius: 0.45rem;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .mp-navbar .dropdown-item:hover,
+        .mp-navbar .dropdown-item:focus {
+            background-color: var(--mp-slate-700);
+            color: #ffffff;
+        }
+
+        .mp-navbar .dropdown-divider {
+            border-top-color: var(--mp-slate-700);
+            margin: 0.35rem 0;
+        }
+
+        .mp-navbar .dropdown-header {
+            color: var(--mp-slate-400);
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.35rem 0.75rem;
+        }
+
+        .mp-dolar-pill {
+            cursor: pointer;
+            background-color: rgba(30, 41, 59, 0.85);
+            border: 1px solid var(--mp-slate-700);
+            border-radius: 0.5rem;
+            padding: 0.32rem 0.65rem;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .mp-dolar-pill:hover {
+            border-color: var(--mp-blue-500);
+            background-color: var(--mp-slate-800);
+        }
+
+        .mp-user-pill {
+            background-color: var(--mp-slate-800);
+            border: 1px solid var(--mp-slate-700);
+            border-radius: 0.5rem;
+            padding: 0.32rem 0.65rem;
+            font-size: 0.78rem;
+            color: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        /* === CONTENEDOR PRINCIPAL AMPLIO === */
+        .mp-main-wrapper {
+            flex: 1 0 auto;
+            max-width: 1560px;
+            width: 100%;
+            margin: 0 auto;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+        }
+
+        /* === ESTILO GLOBAL DE TARJETAS, TABLAS, INPUTS Y BOTONES === */
+        .card {
+            background-color: var(--mp-surface);
+            border: 1px solid var(--mp-slate-200) !important;
+            border-radius: 0.75rem !important;
+            box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05) !important;
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--mp-slate-200);
+            border-top-left-radius: 0.75rem !important;
+            border-top-right-radius: 0.75rem !important;
+            padding: 0.75rem 1.15rem;
+            font-weight: 600;
+        }
+
+        .card-header.bg-light {
+            background-color: var(--mp-slate-50) !important;
+            color: var(--mp-slate-800) !important;
+        }
+
+        .card-header.bg-primary {
+            background-color: var(--mp-blue-600) !important;
+        }
+
+        .card-header.bg-dark {
+            background-color: var(--mp-slate-900) !important;
+        }
+
+        .table {
+            font-size: 0.82rem;
+            color: var(--mp-slate-700);
+        }
+
+        .table thead th {
+            background-color: var(--mp-slate-50);
+            color: var(--mp-slate-600);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border-bottom: 1px solid var(--mp-slate-200);
+            padding-top: 0.65rem;
+            padding-bottom: 0.65rem;
+        }
+
+        .table tbody td {
+            border-bottom-color: var(--mp-slate-100);
+            vertical-align: middle;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(248, 250, 252, 0.9);
+        }
+
+        .form-control,
+        .form-select {
+            background-color: var(--mp-slate-50);
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--mp-slate-900);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background-color: #ffffff;
+            border-color: var(--mp-blue-500);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn {
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-sm {
+            border-radius: 0.45rem;
+            font-size: 0.78rem;
+        }
+
+        .btn-primary {
+            background-color: var(--mp-blue-600);
+            border-color: var(--mp-blue-600);
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        .btn-success {
+            background-color: var(--mp-emerald-600);
+            border-color: var(--mp-emerald-600);
+        }
+
+        .alert {
+            border-radius: 0.75rem;
+            border-width: 1px;
+        }
+
+        .modal-content {
+            border-radius: 0.85rem;
+            border: 1px solid var(--mp-slate-200);
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+        }
+
+        .select2-container--bootstrap-5 .select2-selection {
+            background-color: var(--mp-slate-50);
+            border-color: #cbd5e1;
+            border-radius: 0.5rem;
+        }
+
+        .mp-footer {
+            background-color: #ffffff;
+            border-top: 1px solid var(--mp-slate-200);
+            color: var(--mp-slate-500);
+            font-size: 0.76rem;
+        }
+
+        @media print {
+            .mp-navbar, .mp-footer { display: none !important; }
+            body { background-color: #ffffff !important; }
+        }
+    </style>
+
     {% block head_extra %}{% endblock %}
-
-    <!-- CSS de Select2 -->
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <!-- Tema Bootstrap 5 para Select2 (para que se vea bonito) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
-
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
-        <div class="container-fluid">
-            <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
-                <i class="bi bi-phone-vibrate me-2"></i>MY POINT ERP
+    {% set ep = request.endpoint or '' %}
+    <nav class="navbar navbar-expand-xl navbar-dark sticky-top mp-navbar">
+        <div class="container-fluid mp-navbar-inner px-3 px-lg-4">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none me-3" href="{{ url_for('index') }}">
+                <span class="mp-brand-icon">
+                    <i class="bi bi-phone-vibrate fs-5"></i>
+                </span>
+                <span class="mp-brand-title">
+                    My Point <span class="mp-brand-sub">ERP &amp; POS</span>
+                </span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav me-auto mb-2 mb-xl-0 gap-1">
                     {% if current_user.is_authenticated %}
 
-                    
-                    
                     {# --- INVENTARIO --- #}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {% if request.endpoint.startswith('inventario') %}active{% endif %}" href="#" id="navbarDropdownInventario" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle {% if ep.startswith('inventario') %}active{% endif %}" href="#" id="navbarDropdownInventario" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-boxes me-1"></i>Inventario
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdownInventario">
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownInventario">
                             {% if current_user.role in ['usuario', 'vendedor', 'admin', 'superadmin', 'tecnico'] %}
-                            <li><a class="dropdown-item" href="{{ url_for('inventario_celulares') }}"><i class="bi bi-phone me-1"></i>Celulares / Equipos</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('inventario_celulares') }}"><i class="bi bi-phone me-2 text-info"></i>Celulares / Equipos</a></li>
                             {% endif %}
-                            
-                            <li><a class="dropdown-item" href="{{ url_for('inventario_repuestos') }}"><i class="bi bi-gear me-1"></i>Repuestos / Accesorios</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('inventario_repuestos') }}"><i class="bi bi-gear me-2 text-secondary"></i>Repuestos / Accesorios</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{{ url_for('lista_precios_repuestos') }}"><i class="bi bi-tags me-1"></i>Lista de Precios</a></li> 
+                            <li><a class="dropdown-item" href="{{ url_for('lista_precios_repuestos') }}"><i class="bi bi-tags me-2 text-success"></i>Lista de Precios</a></li>
                         </ul>
                     </li>
 
-                    
                     {# --- COMPRAS --- #}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {% if request.endpoint.startswith('compras') %}active{% endif %}" href="#" id="navbarDropdownCompras" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle {% if ep.startswith('compras') or ep in ['listar_compras', 'editar_compra', 'registrar_compra_celular', 'registrar_compra_repuesto'] %}active{% endif %}" href="#" id="navbarDropdownCompras" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-bag-plus me-1"></i>Compras
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdownCompras">
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownCompras">
                             {% if current_user.role in ['usuario', 'vendedor', 'admin', 'superadmin'] %}
-                            <li><a class="dropdown-item" href="{{ url_for('registrar_compra_celular') }}"><i class="bi bi-phone me-1"></i>Registrar Celulares y Equipos</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('registrar_compra_celular') }}"><i class="bi bi-phone me-2 text-info"></i>Registrar Celulares y Equipos</a></li>
                             {% endif %}
-                            
-                            <li><a class="dropdown-item" href="{{ url_for('registrar_compra_repuesto') }}"><i class="bi bi-gear me-1"></i>Registrar Repuestos y Accesorios</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('registrar_compra_repuesto') }}"><i class="bi bi-gear me-2 text-secondary"></i>Registrar Repuestos y Accesorios</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{{ url_for('listar_compras') }}"><i class="bi bi-list-check me-1"></i>Listar Compras</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('listar_compras') }}"><i class="bi bi-list-check me-2 text-primary"></i>Listar Compras</a></li>
                         </ul>
                     </li>
 
                     {# --- VENTAS --- #}
                     {% if current_user.role in ['usuario', 'vendedor', 'admin', 'superadmin'] %}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {% if request.endpoint.startswith('ventas') %}active{% endif %}" href="#" id="navbarDropdownVentas" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle {% if ep.startswith('ventas') or ep in ['venta_rapida', 'listar_presupuestos_venta', 'historial_ventas'] %}active{% endif %}" href="#" id="navbarDropdownVentas" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-cart-fill me-1"></i>Ventas
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdownVentas">
-                            <li><a class="dropdown-item fw-bold text-info" href="{{ url_for('venta_rapida') }}"><i class="bi bi-lightning-charge-fill me-1 text-warning"></i>Venta Rápida (Accesorios)</a></li>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownVentas">
+                            <li><a class="dropdown-item fw-semibold text-info" href="{{ url_for('venta_rapida') }}"><i class="bi bi-lightning-charge-fill me-2 text-warning"></i>Venta Rápida (Accesorios)</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{{ url_for('listar_presupuestos_venta') }}"><i class="bi bi-list-check me-1"></i>Presupuestos de Venta</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('historial_ventas') }}"><i class="bi bi-journal-text me-1"></i>Historial de Ventas</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('listar_presupuestos_venta') }}"><i class="bi bi-list-check me-2"></i>Presupuestos de Venta</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('historial_ventas') }}"><i class="bi bi-journal-text me-2"></i>Historial de Ventas</a></li>
                         </ul>
                     </li>
                     {% endif %}
 
                     {# --- SERVICIO TÉCNICO --- #}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {% if request.endpoint.startswith('servicio_tecnico') or request.endpoint.startswith('presupuestos') and 'reparacion' in request.endpoint %}active{% endif %}" href="#" id="navbarDropdownServicio" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle {% if ep.startswith('servicio_tecnico') or (ep.startswith('presupuestos') and 'reparacion' in ep) or ep in ['crear_presupuesto_reparacion', 'listar_presupuestos_reparacion', 'listar_reparaciones_completadas'] %}active{% endif %}" href="#" id="navbarDropdownServicio" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-tools me-1"></i>Servicio Técnico
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdownServicio">
-                            {# AGREGADO: VENTA RÁPIDA TAMBIÉN EN SERVICIO TÉCNICO #}
-                            <li><a class="dropdown-item fw-bold text-warning" href="{{ url_for('venta_rapida') }}"><i class="bi bi-lightning-charge-fill me-1"></i>Venta Rápida (Accesorios)</a></li>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownServicio">
+                            <li><a class="dropdown-item fw-semibold text-warning" href="{{ url_for('venta_rapida') }}"><i class="bi bi-lightning-charge-fill me-2"></i>Venta Rápida (Accesorios)</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            
-                            <li><a class="dropdown-item" href="{{ url_for('crear_presupuesto_reparacion') }}"><i class="bi bi-file-earmark-plus me-1"></i>Nuevo Presupuesto</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('listar_presupuestos_reparacion') }}"><i class="bi bi-list-check me-1"></i>Presupuestos de Accesorios y Reparación</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('crear_presupuesto_reparacion') }}"><i class="bi bi-file-earmark-plus me-2 text-info"></i>Nuevo Presupuesto</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('listar_presupuestos_reparacion') }}"><i class="bi bi-list-check me-2"></i>Presupuestos de Accesorios y Reparación</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{{ url_for('listar_reparaciones_completadas') }}"><i class="bi bi-journal-text me-1"></i>Historial Reparaciones y Vta de Accesorios</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('listar_reparaciones_completadas') }}"><i class="bi bi-journal-text me-2"></i>Historial Reparaciones y Vta de Accesorios</a></li>
                         </ul>
                     </li>
-
-                   
 
                     {# --- PERSONAS Y CC --- #}
                     {% if current_user.role in ['tecnico', 'usuario', 'admin', 'superadmin'] %}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {% if request.endpoint.startswith('personas') or 'cuentas_corrientes' in request.endpoint %}active{% endif %}" href="#" id="navbarDropdownPersonas" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle {% if ep.startswith('personas') or 'cuentas_corrientes' in ep or ep in ['listar_personas', 'agregar_persona', 'pago_anticipado_cliente', 'listar_clientes_cc', 'listar_proveedores_cc'] %}active{% endif %}" href="#" id="navbarDropdownPersonas" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-people-fill me-1"></i>Personas
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdownPersonas">
-                            {# Acceso para todos, incluido el técnico #}
-                            <li><a class="dropdown-item" href="{{ url_for('listar_personas') }}"><i class="bi bi-list-ul me-1"></i>Listar Personas</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('agregar_persona') }}"><i class="bi bi-person-plus me-1"></i>Agregar Persona</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('pago_anticipado_cliente') }}"><i class="bi bi-cash-stack me-1"></i>Registrar Seña/Anticipo</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('listar_clientes_cc') }}"><i class="bi bi-cash-stack me-1"></i>Cta. Cte. Clientes (Cobrar)</a></li>
-                                                   
-        
-                            <li><a class="dropdown-item" href="{{ url_for('listar_proveedores_cc') }}"><i class="bi bi-credit-card me-1"></i>Cta. Cte. Proveedores (Pagar)</a></li>
-                            {# Ocultamos la parte financiera si el usuario es técnico #}
-                            <!--{% if current_user.role != 'tecnico' %}
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="{{ url_for('pago_anticipado_cliente') }}">Registrar Seña/Anticipo</a></li>
-                                <li><a class="dropdown-item" href="{{ url_for('listar_clientes_cc') }}"><i class="bi bi-cash-coin me-1"></i>Cta. Cte. Clientes (Cobrar)</a></li>
-                                <li><a class="dropdown-item" href="{{ url_for('listar_proveedores_cc') }}"><i class="bi bi-credit-card me-1"></i>Cta. Cte. Proveedores (Pagar)</a></li>
-                            {% endif %}!-->
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownPersonas">
+                            <li><a class="dropdown-item" href="{{ url_for('listar_personas') }}"><i class="bi bi-list-ul me-2"></i>Listar Personas</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('agregar_persona') }}"><i class="bi bi-person-plus me-2 text-info"></i>Agregar Persona</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('pago_anticipado_cliente') }}"><i class="bi bi-cash-stack me-2 text-warning"></i>Registrar Seña/Anticipo</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('listar_clientes_cc') }}"><i class="bi bi-cash-stack me-2 text-success"></i>Cta. Cte. Clientes (Cobrar)</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('listar_proveedores_cc') }}"><i class="bi bi-credit-card me-2 text-danger"></i>Cta. Cte. Proveedores (Pagar)</a></li>
                         </ul>
                     </li>
-                    
 
                     {# --- CAJA --- #}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {% if request.endpoint.startswith('caja') or request.endpoint == 'gestion_cuentas_virtuales' %}active{% endif %}" href="#" id="navbarDropdownCaja" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-cash-stack me-1"></i>Caja
+                        <a class="nav-link dropdown-toggle {% if ep.startswith('caja') or ep in ['arqueo_caja', 'movimientos_caja', 'arqueos_historial', 'gestion_cuentas_virtuales'] %}active{% endif %}" href="#" id="navbarDropdownCaja" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-wallet2 me-1"></i>Caja
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdownCaja">
-                            <li><a class="dropdown-item" href="{{ url_for('arqueo_caja') }}"><i class="bi bi-calculator me-1"></i>Arqueo de Caja (Efectivo)</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('movimientos_caja') }}"><i class="bi bi-arrow-down-up me-1"></i>Movimientos Manuales</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('arqueos_historial') }}"><i class="bi bi-clock-history me-1"></i>Historial de Arqueos</a></li>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownCaja">
+                            <li><a class="dropdown-item" href="{{ url_for('arqueo_caja') }}"><i class="bi bi-calculator me-2 text-success"></i>Arqueo de Caja (Efectivo)</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('movimientos_caja') }}"><i class="bi bi-arrow-down-up me-2 text-info"></i>Movimientos Manuales</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('arqueos_historial') }}"><i class="bi bi-clock-history me-2"></i>Historial de Arqueos</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{{ url_for('gestion_cuentas_virtuales') }}"><i class="bi bi-bank me-1"></i>Cuentas Virtuales (Banco/MP)</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('gestion_cuentas_virtuales') }}"><i class="bi bi-bank me-2 text-primary"></i>Cuentas Virtuales (Banco/MP)</a></li>
                         </ul>
                     </li>
 
                     {# --- REPORTES --- #}
                     <li class="nav-item">
-                        <a class="nav-link {% if request.endpoint.startswith('reportes') %}active{% endif %}" href="{{ url_for('reportes_menu') }}">
+                        <a class="nav-link {% if ep.startswith('reportes') %}active{% endif %}" href="{{ url_for('reportes_menu') }}">
                             <i class="bi bi-graph-up-arrow me-1"></i>Reportes
                         </a>
                     </li>
@@ -163,85 +456,123 @@
                         <a class="nav-link dropdown-toggle text-warning" href="#" id="navbarDropdownAdmin" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-gear-fill me-1"></i>Configuración
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="navbarDropdownAdmin">
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownAdmin">
                             <li class="dropdown-header">Mantenimiento Superior</li>
                             <li><a class="dropdown-item" href="{{ url_for('menu_ajuste_stock') }}"><i class="bi bi-box-seam-fill me-2 text-info"></i>Ajustes de Stock (Manual)</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ url_for('gestionar_usuarios') }}"><i class="bi bi-people-fill me-2"></i>Gestión de Usuarios</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('menu_ajuste_cc') }}"><i class="fas fa-balance-scale fa-fw"></i> Ajustar Saldos CC (Sin Caja)</a><li>
+                            <li><a class="dropdown-item" href="{{ url_for('menu_ajuste_cc') }}"><i class="bi bi-sliders me-2 text-warning"></i>Ajustar Saldos CC (Sin Caja)</a></li>
                             <li><a class="dropdown-item" href="{{ url_for('reporte_auditoria') }}"><i class="bi bi-eye-fill me-2"></i>Auditoría Global</a></li>
                             <li><a class="dropdown-item" href="{{ url_for('gestionar_cuentas_virtuales') }}"><i class="bi bi-bank2 me-2"></i>Entidades de Pago (Cuentas)</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item text-danger" href="{{ url_for('backup_database') }}"><i class="bi bi-cloud-download-fill me-2"></i>Descargar Backup DB</a></li>
-                            
-                        
                         </ul>
                     </li>
                     {% endif %}
                     {% endif %}
                 </ul>
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+
+                {# --- ZONA DERECHA: COTIZACIONES + USUARIO + SALIR --- #}
+                <ul class="navbar-nav ms-auto mb-2 mb-xl-0 align-items-xl-center gap-2">
                     {% if current_user.is_authenticated %}
-                        <li class="nav-item me-3 border-end pe-3">
-                            <span class="navbar-text">
-                                <i class="bi bi-person-circle me-1"></i><strong>{{ current_user.username }}</strong> 
-                                <span class="badge {{ 'bg-warning text-dark' if current_user.role == 'superadmin' else 'bg-primary' if current_user.role == 'admin' else 'bg-info text-dark' if current_user.role == 'tecnico' else 'bg-secondary' }}">
-                                    {{ current_user.role|upper }}
-                                </span>
-                            </span>
-                        </li>
-                        
-                        {# COTIZACIONES DÓLAR #}
-                        <li class="nav-item me-3">
-                            <div class="d-flex align-items-center gap-2" id="dolar-cotizacion-container">
-                                <!-- Bloque BCRA -->
-                                <div class="text-center" style="line-height: 1;">
-                                    <small class="text-white-50 d-block mb-1" style="font-size: 0.65rem; font-weight: bold; letter-spacing: 0.5px;">BCRA (OFICIAL)</small>
-                                    <div class="d-flex gap-1">
-                                        <span class="badge bg-primary border border-light-subtle" style="font-size: 0.75rem;">
-                                            C: {{ valor_bcra_compra|default(0)|round(2) }}
-                                        </span>
-                                        <span class="badge bg-primary border border-light-subtle" style="font-size: 0.75rem;">
-                                            V: {{ valor_bcra_venta|default(0)|round(2) }}
-                                        </span>
-                                    </div>
-                                </div>
-                                
-                                <!-- Bloque Dolar Hoy -->
-                                <div class="text-center" style="line-height: 1;">
-                                    <small class="text-white-50 d-block mb-1" style="font-size: 0.65rem; font-weight: bold; letter-spacing: 0.5px;">DOLAR HOY (BLUE)</small>
-                                    <div class="d-flex gap-1">
-                                        <span class="badge bg-success border border-light-subtle" style="font-size: 0.75rem;">
-                                            C: {{ valor_blue_compra|default(0)|round(2) }}
-                                        </span>
-                                        <span class="badge bg-success border border-light-subtle" style="font-size: 0.75rem;">
-                                            V: {{ valor_blue_venta|default(0)|round(2) }}
-                                        </span>
-                                    </div>
+                    <li class="nav-item">
+                        <div class="mp-dolar-pill" id="dolar-cotizacion-container" data-bs-toggle="modal" data-bs-target="#modalCotizacionDolar" title="Ver detalle y actualizar cotizaciones">
+                            <div class="text-end" style="line-height: 1.15;">
+                                <div class="text-uppercase fw-bold" style="font-size: 0.62rem; color: #60a5fa; letter-spacing: 0.04em;">Dólar Blue</div>
+                                <div class="font-monospace fw-semibold text-white" style="font-size: 0.74rem;">
+                                    C ${{ valor_blue_compra|default(0)|round(0)|int }} / V ${{ valor_blue_venta|default(0)|round(0)|int }}
                                 </div>
                             </div>
-                        </li>
+                            <div class="border-start border-secondary ps-2 text-end d-none d-sm-block" style="line-height: 1.15;">
+                                <div class="text-uppercase fw-bold" style="font-size: 0.62rem; color: #34d399; letter-spacing: 0.04em;">BCRA</div>
+                                <div class="font-monospace fw-semibold text-light" style="font-size: 0.74rem;">
+                                    C ${{ valor_bcra_compra|default(0)|round(0)|int }} / V ${{ valor_bcra_venta|default(0)|round(0)|int }}
+                                </div>
+                            </div>
+                            <i class="bi bi-sliders text-secondary small"></i>
+                        </div>
+                    </li>
 
-                        <li class="nav-item">
-                            <a class="btn btn-sm btn-outline-danger" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right me-1"></i>Salir</a>
-                        </li>
+                    <li class="nav-item d-flex align-items-center gap-2">
+                        <div class="mp-user-pill">
+                            <i class="bi bi-person-check text-info"></i>
+                            <span class="fw-semibold text-capitalize">{{ current_user.username }}</span>
+                            <span class="badge {{ 'bg-warning text-dark' if current_user.role == 'superadmin' else 'bg-primary' if current_user.role == 'admin' else 'bg-info text-dark' if current_user.role == 'tecnico' else 'bg-secondary' }}" style="font-size: 0.62rem;">
+                                {{ current_user.role|upper }}
+                            </span>
+                        </div>
+                        <a class="btn btn-sm btn-outline-danger px-2 py-1" href="{{ url_for('logout') }}" title="Cerrar Sesión">
+                            <i class="bi bi-box-arrow-right me-1"></i>Salir
+                        </a>
+                    </li>
                     {% else %}
-                        <li class="nav-item">
-                            <a class="btn btn-outline-light" href="{{ url_for('login') }}"><i class="bi bi-box-arrow-in-right me-1"></i>Iniciar Sesión</a>
-                        </li>
+                    <li class="nav-item">
+                        <a class="btn btn-sm btn-primary px-3" href="{{ url_for('login') }}">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar Sesión
+                        </a>
+                    </li>
                     {% endif %}
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="container mt-4">
+    {# Modal Cotización del Dólar #}
+    {% if current_user.is_authenticated %}
+    <div class="modal fade" id="modalCotizacionDolar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-white" style="background-color: #0f172a; border: 1px solid #334155;">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title fs-6 fw-semibold d-flex align-items-center gap-2">
+                        <i class="bi bi-sliders text-primary"></i>
+                        Cotización del Dólar (ARS / USD)
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="p-3 rounded-3" style="background-color: #1e293b; border: 1px solid #334155;">
+                                <div class="small fw-semibold text-info">Dólar Blue (Dolar Hoy)</div>
+                                <div class="mt-1 font-monospace fw-bold fs-5 text-white" id="modal-blue-venta">
+                                    Venta: ${{ valor_blue_venta|default(0)|round(2) }}
+                                </div>
+                                <div class="small font-monospace text-secondary" id="modal-blue-compra">
+                                    Compra: ${{ valor_blue_compra|default(0)|round(2) }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-3" style="background-color: #1e293b; border: 1px solid #334155;">
+                                <div class="small fw-semibold text-success">Dólar Oficial (BCRA)</div>
+                                <div class="mt-1 font-monospace fw-bold fs-5 text-white" id="modal-bcra-venta">
+                                    Venta: ${{ valor_bcra_venta|default(0)|round(2) }}
+                                </div>
+                                <div class="small font-monospace text-secondary" id="modal-bcra-compra">
+                                    Compra: ${{ valor_bcra_compra|default(0)|round(2) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary">
+                        <button type="button" onclick="updateDolarCotizacion()" class="btn btn-sm btn-link text-info text-decoration-none px-0">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Actualizar cotizaciones en vivo
+                        </button>
+                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <main class="container mp-main-wrapper py-4">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 <div class="mb-3">
                     {% for category, message in messages %}
                         <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show shadow-sm" role="alert">
-                            <i class="bi {{ 'bi-exclamation-octagon-fill' if category == 'danger' else 'bi-check-circle-fill' }} me-2"></i>
+                            <i class="bi {{ 'bi-exclamation-octagon-fill' if category in ['danger', 'error'] else 'bi-check-circle-fill' }} me-2"></i>
                             {{ message }}
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
@@ -251,13 +582,22 @@
         {% endwith %}
 
         {% block content %}{% endblock %}
-    </div>
+    </main>
+
+    <footer class="mp-footer py-3 px-4 mt-auto">
+        <div class="mp-navbar-inner d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+            <span>My Point ERP &amp; POS &middot; Telefonía Celular y Servicio Técnico</span>
+            <span class="font-monospace text-muted" id="footer-dolar-text">
+                Dólar Blue Venta: ${{ valor_blue_venta|default(0)|round(2) }} &middot; Dólar Oficial: ${{ valor_bcra_venta|default(0)|round(2) }}
+            </span>
+        </div>
+    </footer>
 
     {# Scripts #}
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    
+
     {% block scripts_extra %}{% endblock %}
 
     <script>
@@ -269,29 +609,39 @@
                     const blueC = data.compra_blue ? parseFloat(data.compra_blue).toFixed(2) : "0.00";
                     const blueV = data.venta_blue ? parseFloat(data.venta_blue).toFixed(2) : "0.00";
 
+                    const blueCInt = data.compra_blue ? Math.round(parseFloat(data.compra_blue)) : 0;
+                    const blueVInt = data.venta_blue ? Math.round(parseFloat(data.venta_blue)) : 0;
+                    const bcraCInt = data.compra ? Math.round(parseFloat(data.compra)) : 0;
+                    const bcraVInt = data.venta ? Math.round(parseFloat(data.venta)) : 0;
+
                     $('#dolar-cotizacion-container').html(`
-                        <div class="text-center" style="line-height: 1;">
-                            <small class="text-white-50 d-block mb-1" style="font-size: 0.65rem; font-weight: bold; letter-spacing: 0.5px;">BCRA (OFICIAL)</small>
-                            <div class="d-flex gap-1">
-                                <span class="badge bg-primary border border-light-subtle" style="font-size: 0.75rem;">C: ${bcraC}</span>
-                                <span class="badge bg-primary border border-light-subtle" style="font-size: 0.75rem;">V: ${bcraV}</span>
+                        <div class="text-end" style="line-height: 1.15;">
+                            <div class="text-uppercase fw-bold" style="font-size: 0.62rem; color: #60a5fa; letter-spacing: 0.04em;">Dólar Blue</div>
+                            <div class="font-monospace fw-semibold text-white" style="font-size: 0.74rem;">
+                                C $${blueCInt} / V $${blueVInt}
                             </div>
                         </div>
-                        <div class="text-center" style="line-height: 1;">
-                            <small class="text-white-50 d-block mb-1" style="font-size: 0.65rem; font-weight: bold; letter-spacing: 0.5px;">DOLAR HOY (BLUE)</small>
-                            <div class="d-flex gap-1">
-                                <span class="badge bg-success border border-light-subtle" style="font-size: 0.75rem;">C: ${blueC}</span>
-                                <span class="badge bg-success border border-light-subtle" style="font-size: 0.75rem;">V: ${blueV}</span>
+                        <div class="border-start border-secondary ps-2 text-end d-none d-sm-block" style="line-height: 1.15;">
+                            <div class="text-uppercase fw-bold" style="font-size: 0.62rem; color: #34d399; letter-spacing: 0.04em;">BCRA</div>
+                            <div class="font-monospace fw-semibold text-light" style="font-size: 0.74rem;">
+                                C $${bcraCInt} / V $${bcraVInt}
                             </div>
                         </div>
+                        <i class="bi bi-sliders text-secondary small"></i>
                     `);
+
+                    $('#modal-blue-venta').text('Venta: $' + blueV);
+                    $('#modal-blue-compra').text('Compra: $' + blueC);
+                    $('#modal-bcra-venta').text('Venta: $' + bcraV);
+                    $('#modal-bcra-compra').text('Compra: $' + blueC ? bcraC : '0.00');
+                    $('#footer-dolar-text').text(`Dólar Blue Venta: $${blueV} · Dólar Oficial: $${bcraV}`);
                 }
             });
         }
 
         $(document).ready(function() {
             updateDolarCotizacion();
-            setInterval(updateDolarCotizacion, 1800000); 
+            setInterval(updateDolarCotizacion, 1800000);
         });
     </script>
 </body>
